@@ -1,0 +1,98 @@
+========================================================================
+SQL BUSINESS ANALYSIS REPORT (analysis.sql)
+========================================================================
+
+[1] Q1: Product Sales, Revenue, and Profit Margin
+    Business Question: How much volume, revenue, and unit profit margin does each product generate?
++------------+------------------------+--------------------+-------------+-------------+---------------+---------------------------+
+| product_id | product_name           | category           | unit_margin | total_units | total_revenue | avg_units_per_store_month |
++------------+------------------------+--------------------+-------------+-------------+---------------+---------------------------+
+|          1 | Winter Parka Jacket    | Winter Apparel     |       50.00 |      11,442 |  1,373,040.00 |                     79.50 |
+|          5 | Trail Running Shoes    | Outdoor & Sports   |       50.00 |       7,361 |    699,295.00 |                     51.10 |
+|          4 | Insulated Hiking Boots | Outdoor & Sports   |       55.00 |       5,487 |    603,570.00 |                     38.10 |
+|          7 | Smart Space Heater     | Home & Electronics |       45.00 |       5,531 |    470,135.00 |                     38.40 |
+|          2 | Thermal Fleece Hoodie  | Winter Apparel     |       30.00 |       7,917 |    459,186.00 |                     55.00 |
+|          8 | Portable Cooling Fan   | Home & Electronics |       25.00 |       7,366 |    331,470.00 |                     51.20 |
+|          6 | Camping Hydration Pack | Outdoor & Sports   |       26.00 |       5,884 |    282,432.00 |                     40.90 |
+|          9 | LED Desk Lamp          | Home & Electronics |       20.00 |       7,621 |    266,735.00 |                     52.90 |
+|          3 | Wool Knit Scarf        | Winter Apparel     |       16.00 |       9,427 |    263,956.00 |                     65.50 |
++------------+------------------------+--------------------+-------------+-------------+---------------+---------------------------+
+
+[2] Q2: Top 5 Products by Revenue
+    Business Question: Which 5 products contribute the highest total revenue?
++------------------------+--------------------+-------------+---------------+
+| product_name           | category           | total_units | total_revenue |
++------------------------+--------------------+-------------+---------------+
+| Winter Parka Jacket    | Winter Apparel     |      11,442 |  1,373,040.00 |
+| Trail Running Shoes    | Outdoor & Sports   |       7,361 |    699,295.00 |
+| Insulated Hiking Boots | Outdoor & Sports   |       5,487 |    603,570.00 |
+| Smart Space Heater     | Home & Electronics |       5,531 |    470,135.00 |
+| Thermal Fleece Hoodie  | Winter Apparel     |       7,917 |    459,186.00 |
++------------------------+--------------------+-------------+---------------+
+
+[3] Q3: Store & Regional Performance (HAVING Clause)
+    Business Question: Which stores exceed $200,000 in 2-year revenue, and how do regions compare?
++--------------------+-------------+--------+--------------+-------------+---------------+
+| store_name         | city        | region | record_count | total_units | total_revenue |
++--------------------+-------------+--------+--------------+-------------+---------------+
+| Northgate Flagship | Chicago     | North  |          216 |      15,523 |  1,100,542.00 |
+| Midtown Plaza      | New York    | East   |          216 |      14,045 |    982,024.00 |
+| Lakeside Mall      | Minneapolis | North  |          216 |      11,587 |    824,366.00 |
+| Sunbelt Center     | Austin      | South  |          216 |       9,958 |    676,930.00 |
+| Harbor View        | Boston      | East   |          216 |       9,139 |    637,498.00 |
+| Metro Galleria     | Atlanta     | South  |          216 |       7,784 |    528,459.00 |
++--------------------+-------------+--------+--------------+-------------+---------------+
+
+[4] Q4: Sales & Revenue by Year and Quarter
+    Business Question: How do sales volume and revenue vary across quarters and years?
++------+---------+-------------+---------------+
+| year | quarter | total_units | total_revenue |
++------+---------+-------------+---------------+
+| 2024 | Q1      |       9,187 |    666,614.00 |
+| 2024 | Q2      |       7,284 |    501,188.00 |
+| 2024 | Q3      |       7,105 |    456,401.00 |
+| 2024 | Q4      |       9,733 |    703,055.00 |
+| 2025 | Q1      |       9,470 |    689,000.00 |
+| 2025 | Q2      |       7,509 |    518,035.00 |
+| 2025 | Q3      |       7,482 |    479,488.00 |
+| 2025 | Q4      |      10,266 |    736,038.00 |
++------+---------+-------------+---------------+
+
+[5] Q5: Focus Product (Winter Parka Jacket) Demand Summary
+    Business Question: Across 24 months, what are the min, average, max, and total monthly demand?
++--------------+--------------------+--------------------+--------------------+------------------+
+| total_months | min_monthly_demand | avg_monthly_demand | max_monthly_demand | total_2yr_demand |
++--------------+--------------------+--------------------+--------------------+------------------+
+|           24 |                190 |             476.80 |                837 |           11,442 |
++--------------+--------------------+--------------------+--------------------+------------------+
+
+[6] Q6: Focus Product Monthly Demand History (2024-2025)
+    Business Question: How does Winter Parka Jacket demand change month by month across seasons?
++------------+---------+--------+------------------+---------------+
+| date       | quarter | season | chain_units_sold | chain_revenue |
++------------+---------+--------+------------------+---------------+
+| 2024-01-01 | Q1      | Winter |              807 |     96,840.00 |
+| 2024-02-01 | Q1      | Winter |              702 |     84,240.00 |
+| 2024-03-01 | Q1      | Spring |              504 |     60,480.00 |
+| 2024-04-01 | Q2      | Spring |              432 |     51,840.00 |
+| 2024-05-01 | Q2      | Spring |              409 |     49,080.00 |
+| 2024-06-01 | Q2      | Summer |              193 |     23,160.00 |
+| 2024-07-01 | Q3      | Summer |              202 |     24,240.00 |
+| 2024-08-01 | Q3      | Summer |              192 |     23,040.00 |
+| 2024-09-01 | Q3      | Fall   |              193 |     23,160.00 |
+| 2024-10-01 | Q4      | Fall   |              496 |     59,520.00 |
+| 2024-11-01 | Q4      | Fall   |              724 |     86,880.00 |
+| 2024-12-01 | Q4      | Winter |              781 |     93,720.00 |
+| 2025-01-01 | Q1      | Winter |              816 |     97,920.00 |
+| 2025-02-01 | Q1      | Winter |              750 |     90,000.00 |
+| 2025-03-01 | Q1      | Spring |              505 |     60,600.00 |
+| 2025-04-01 | Q2      | Spring |              400 |     48,000.00 |
+| 2025-05-01 | Q2      | Spring |              475 |     57,000.00 |
+| 2025-06-01 | Q2      | Summer |              191 |     22,920.00 |
+| 2025-07-01 | Q3      | Summer |              213 |     25,560.00 |
+| 2025-08-01 | Q3      | Summer |              216 |     25,920.00 |
+| 2025-09-01 | Q3      | Fall   |              190 |     22,800.00 |
+| 2025-10-01 | Q4      | Fall   |              529 |     63,480.00 |
+| 2025-11-01 | Q4      | Fall   |              685 |     82,200.00 |
+| 2025-12-01 | Q4      | Winter |              837 |    100,440.00 |
++------------+---------+--------+------------------+---------------+

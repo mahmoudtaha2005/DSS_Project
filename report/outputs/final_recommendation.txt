@@ -1,0 +1,8 @@
+========================================================================
+FINAL DSS MANAGEMENT RECOMMENDATION
+========================================================================
+Focus Product:         Winter Parka Jacket
+Recommended Order Qty: 490 units (Medium Order)
+Expected Profit (EMV): $15,166.67 (Range: $-3,500.00 to $24,500.00)
+
+Justification: Across 24 historical months, demand splits evenly across Low (210), Medium (490), and High (710) regimes (~33.3% each). Ordering 490 units maximizes expected profit at $15,166.67. Both EMV and Minimax Regret agree on 490 units, limiting worst-case regret to $14,000.00.
