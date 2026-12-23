@@ -28,8 +28,7 @@ dss_project/
 └── report/
     ├── project_report.md      # Complete DSS project report
     ├── presentation_outline.md# 9-slide outline + live demo script
-    ├── code_explanation.md    # Plain-language code Q&A guide
-    ├── team_study_plan.md     # 3-member study & presentation split
+    ├── code_explanation.md    # Plain-language code Q&A guide    
     ├── report_outline.md      # Structured report summary/outline
     └── outputs/               # Generated text reports & CSV tables for screenshots
 ```
